@@ -1,0 +1,42 @@
+# PC-1556 Research & Bug-Catch Log
+
+Chronological log of design choices, primary-source verification, bugs caught, and Slurm verification runs for `PC-1556` (*Topological surface-wave criteria for three-dimensional lossy and dispersive photonic media*).
+
+## 1. Prior-submission and literature audit (2026-12-29)
+
+- Queried `OpenRSI-Foundation/physics-commons` (`--state all`) for `PC-1556` and `PC-001556`, and fetched the live JSON record `PC-001556.json`.
+- Found two **accepted** submissions:
+  - `#3080` (`PCR-3080`, Qingyun Qian, Grade C, 2026-12-18): local Fredholm winding of matched outgoing traces and homogeneous Lorentz-sheet example (`-Im omega = (2/55) gamma + (3 sqrt(15)/220) delta^2`).
+  - `#4471` (`PCR-4471`, Bo Chen, Grade B, 2026-12-22): frozen-probe 6-component Maxwell Schur-complement reduction, single-cut index, cycle Chern difference, 3D crystal pair with zero-modulation slopes (`A(0)=5/64`, `B_rad(0)=3q cos^2(q pi/4)/(338 pi)`, `v_y(0)=3/16`, structural slope `9/16`), complex-pole continuation, and full-torus `k=0` regularization.
+- Identified the exact open items recorded in `PCR-4471.json` and its check report:
+  1. No quantitative radius of the perturbative regime `(gamma, delta)` or finite-modulation odd-gap radius `rho`.
+  2. Finite-modulation (`rho > 0`) outgoing linewidths `A(rho)`, `B_rad(rho)`, energy velocity `v_y(rho)`, and spatial attenuation `Im k_y(rho)` were not computed directly.
+  3. `independent/review-PC1556.md` cited unarchived `PC1556-harmonics.md` and `PC1556-harmonics.py` for nonzero-`rho` seam frequencies and cut retreats.
+  4. Review requested explicit citations and comparison with Isobe, Yoshida & Hatsugai (`arXiv:2310.12577`), Tsukerman & Markel (`doi:10.1088/2040-8986/ada6d5`), Christensen et al. (`PRX 12, 021066`, `arXiv:2106.10267`), and Hwang et al. (`arXiv:2601.06293`).
+- Downloaded 15 primary arXiv PDFs to private cache outside this repository and rendered key equation/title pages to PNG via Ghostscript for visual inspection (card sources `2301.05349`/`acea92`, `2407.01296`, `2411.03515`, plus `1912.11271`, `2310.12577`, `2506.14174`, `2508.00214`, `2601.06293`, `2612.01223`, `2501.15531`, `2106.10267`, `2404.05649`, `1307.1108`, `1908.01377`, `2102.00275`). Verified Crossref metadata and HTTP 200 on DOIs.
+
+## 2. Bugs caught during verification
+
+1. **Theorem 1 SymPy mental-arithmetic checks:** At `z=0`, `dB/dz = 1 + 3(e-1)/4` gave `55/16` (not `31/16`) for `e_H = 17/4`. At `z=1`, `dB/dz = 1 + (5/3)(e-1)` gave `17/12` and `77/12` (not `49/36` and `109/36`). Caught immediately by SymPy assertions before full compute.
+2. **`python-flint 0.9.0` API differences:** `arb` constructs ball enclosures via `arb(mid, rad)` (not `.add_error()`), and `arb.atan2(y, x)` is a two-argument method (not `y.atan2(x)`). Fixed and verified `|D_acb(1,0,0)| <= 1.12e-72`.
+3. **`mpmath.findroot` complex return type in Theorem 2:** `findroot` returned `mpc` with zero imaginary part, raising `TypeError` on `<` comparison. Added explicit zero-imaginary assertion and `.real` extraction.
+4. **Theorem 3 stray `1/z` factor in `build_A` caught by `J_Poy` Hermiticity test at `z = 1.2`!** In both `scripts/prove_theorem_3.py` and `cpp/crosscheck.cpp`, blocks `A12` and `A22` (`d_x E_y` and `d_x E_w` coupling to `E_w` via `delta`) initially carried an extra factor `1/z`, which vanished at `z = 1` (`1/1 = 1`) and was therefore invisible at the probe frequency alone! Testing `J_Poy * A` Hermiticity at off-unit frequency `z = 1.2` with `rho = 0.10, delta = 0.10` caught a `0.1752` discrepancy (ratio `1.200000`). Fixed both Python and C++17 implementations; Hermiticity error dropped to `<= 1.4e-14` and CF4 `J_Poy`-unitarity error at `N_s_high=8` dropped to `6.74e-13`. Added permanent off-unit `z=1.2` Hermiticity assertion inside `check_j_unitarity`.
+5. **Theorem 4 diagonal-cell Bloch eigenvector and `None` impedance division:** At `z=1`, the unmodulated cell transfer matrix is diagonal `diag(-1/2, -2)`, causing `cell[1,1] - lam_u = 0` in the naive eigenvector formula and `Y_L = inf`. Added branch-safe `bloch_evec` and direct `Z = -z*u/u'` handling.
+6. **Theorem 4 coupled vs odd-sector non-Hermitian localizer:** Fixed scalar `np.diag(...)` bug in `A_vv`, upgraded the even-sector outgoing boundary condition to second-order centered-ghost Robin, and discovered quantitatively that in the unprojected coupled two-sector system the delocalized radiating even wave collapses `mu_coupled(x0=5.0)` to `0.0323` (`< 5%` of `mu_odd(x0=5.0) = 0.6798`), demonstrating why symmetry projection is indispensable when no complete 3D bulk gap exists.
+7. **Hygiene & Slurm path management:** Moved `.sbatch` scripts outside the repository so zero absolute scratch or home directory paths appear inside committed files. Resubmitted `run_t1234.sbatch` cleanly (`64172429`) after replacing stale job `64171957` that referenced the pre-move path.
+8. **Tamper test sharpening:** Replaced a trivial constant check in `TMP-26` with an actual non-commuting CF4 matrix-exponential factor-order comparison (`U_1 U_2` vs `U_2 U_1`).
+9. **C++17 `sym_signature`:** Replaced a draft Bunch–Kaufman-lite 2x2 pivot block with a clean classic Jacobi real-symmetric eigensolver compiled zero-warning under `-std=c++17 -O2 -Wall -Wextra -Werror`.
+
+10. **T1 `acb` ball radius and initial-guess fixes (jobs `64172429`, `64173685`, `64184260`):** `N_seg=128` (`arc_r ~ 1e-3`) wrapped around `0` inside `expm(a0*G)` on `|z-1|=0.04`; increasing to `N_seg=640` tightened `min|D0| >= 0.154570` and passed all three `acb` Rouché boxes (`[0,0.08]x[0,0.20]` ratio `0.348403`, pure `gamma<=0.15`, pure `delta<=0.30`). On `dbgPackC`, the 9×9 remainder-grid loop used naive guess `0.99`, jumping to `|stable|=1`; switching to the 2nd-order Taylor guess achieved residuals `<= 1e-86` and passed all of T1 (`results_t1.json`). Also identified exact rational `c_gamma2 = 97/16384 = 0.00592041015625`!
+11. **T2 `mu_neg` bracket fix:** `mp.findroot(det_shift, -0.5)` drifted to the positive root `+0.586342` (leaving `mu_exact` unaffected, since `|mu_neg| > |mu_pos|`). Rewrote `det_shift` using pole-free `sin(k d)/k` (handling `k_L -> 0` at `mu = -1.0`) and bracketed `mu_neg in (-1.3, -0.9)`, `mu_pos in (0.3, 0.8)`.
+12. **T3 `solve_t_real` unit-circle tangent fix:** At `rho = 0.02`, `1 - R_L(0) R_R(0)` crosses zero along the imaginary tangent (`ev.real` hits a quadratic minimum `O(theta^2)`), stopping `solve_t_real` at `sv = 3.07e-7`. Projecting the locally holomorphic eigenvalue onto its secant tangent vector resolved `t*(0.02) = 0.6666519524297` (`t_ret = 1.4714237e-5`) to machine precision. Also raised `measure_corner` step from `2e-5` to `1e-4` to reduce secant roundoff 5×.
+13. **C++17 centered `v_y(0)`:** Replaced one-sided forward difference `(z_dk - 1)/1e-5` (`rel_err = 7.66e-6`) with centered difference `(z_dk_p - z_dk_m)/2e-5`.
+
+14. **Audit & tamper polish:** Fixed `AUD-02` comparison literal to use `#3080`'s exact radical `3*sqrt(15)/220` (kept genuinely flagged `AUD-05` 11th-digit drift in `#4471`'s printed decimal and `AUD-14` conservative finite-volume CSB window). Adjusted `TMP-11` (`>5e-4`), `TMP-15` (`>0.03`), and `TMP-25` (`>0.5`) to exact margins, fixed `mpc` `float()` casts in `TMP-14`/`TMP-19`, and added hard `assert passed == len(tests)`. Result: `34/34` rejected.
+
+## 3. Slurm compute runs
+
+- `64171999` (`pc1556-cpp`, packed in `64172399` / `dbgPackA` `64173459`): `RC=0` (`T3 M=1 rho=0.08 lam = 1.0001324247853` matches Python `1.00013242478529` to `1e-14`!).
+- `64183663` (`pc1556-all`, packed in `dbgPackF` `64184260`): **T1 PASS** (`results_t1.json`, all three `acb` Rouché boxes certified, `no_bic=True` to `delta=0.90`), **T2 PASS**.
+- `64185180` (`pc1556-t34`, packed in `dbgPackG` `64186634`): **T2 PASS** (`mu_neg=-1.157387`), **T3 PASS** (`234.08s`, `M=0,1,2`, CF4 & step convergence, evenness `0.00`), **T4 PASS** (`Ch: 0 -> -1`, `mu=0.000702` at seam, continuum masking `0.0323` vs `0.6798`, Isobe `+9/16 -> -2/7`, Foster `dZR/dz > 0`), **CPP PASS** (`A0_err=8.97e-13`, `B0_err=4.40e-10`, `vy0_err=2.14e-11`, `T3 lam/A` match `< 1e-13`, `B_rad` rel diff `7.1e-7`), **AUDIT PASS** (`15` dynamic checks, `2` flagged: `AUD-05`, `AUD-14`; `16` `manual_reading_only`). Only `TMP-11` tripped threshold (`0.92e-3` vs `1e-3`); fixed & re-verified `34/34`.
+- Final fresh remote `clean-clone` double-run determinism gate: queued next.

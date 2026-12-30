@@ -1,0 +1,177 @@
+{
+  "n_total": 34,
+  "n_rejected": 34,
+  "all_rejected": true,
+  "tests": [
+    {
+      "id": "TMP-01",
+      "description": "python3 -O refused with literal exit 2",
+      "rejected": true
+    },
+    {
+      "id": "TMP-02",
+      "description": "python3 -OO refused with literal exit 2",
+      "rejected": true
+    },
+    {
+      "id": "TMP-03",
+      "description": "PYTHONOPTIMIZE=1 refused with literal exit 2",
+      "rejected": true
+    },
+    {
+      "id": "TMP-04",
+      "description": "verify.sh under PYTHONOPTIMIZE=1 refused with literal exit 2",
+      "rejected": true
+    },
+    {
+      "id": "TMP-05",
+      "description": "manifest rejects 1-byte flip in results_t1.json",
+      "rejected": true
+    },
+    {
+      "id": "TMP-06",
+      "description": "manifest rejects deleted results_t2.json",
+      "rejected": true
+    },
+    {
+      "id": "TMP-07",
+      "description": "manifest rejects injected extra file",
+      "rejected": true
+    },
+    {
+      "id": "TMP-08",
+      "description": "T1 rejects reststrahlen positivity claim at z=2.1 (eps_H < 0)",
+      "rejected": true
+    },
+    {
+      "id": "TMP-09",
+      "description": "T1 rejects positive sign in Lorentz damping (wrong gain sign -i*gamma->+i*gamma)",
+      "rejected": true
+    },
+    {
+      "id": "TMP-10",
+      "description": "T1 rejects wrong A0 fraction 5/63 vs 5/64",
+      "rejected": true
+    },
+    {
+      "id": "TMP-11",
+      "description": "T1 rejects wrong B_rad0 if cos^2(q*pi/4) omitted",
+      "rejected": true
+    },
+    {
+      "id": "TMP-12",
+      "description": "T1 rejects non-evanescent Bloch multiplier branch in acb_det_outgoing",
+      "rejected": true
+    },
+    {
+      "id": "TMP-13",
+      "description": "T1 rejects inflated Rouche box outside certified disk (gamma=0.6, delta=0.8)",
+      "rejected": true
+    },
+    {
+      "id": "TMP-14",
+      "description": "T1 rejects linear delta term in z(0, delta) (reflection symmetry w->-w)",
+      "rejected": true
+    },
+    {
+      "id": "TMP-15",
+      "description": "T1 rejects exact equality of leading quadratic B0*d^2 at delta=0.8 (>3% quartic shift)",
+      "rejected": true
+    },
+    {
+      "id": "TMP-16",
+      "description": "T1 rejects wrong #3080 loss slope 2/54 vs 2/55",
+      "rejected": true
+    },
+    {
+      "id": "TMP-17",
+      "description": "T1 rejects #3080 radiation slope missing sqrt(15)",
+      "rejected": true
+    },
+    {
+      "id": "TMP-18",
+      "description": "T1 rejects critically damped gamma != 4 (discriminant nonzero)",
+      "rejected": true
+    },
+    {
+      "id": "TMP-19",
+      "description": "T2 rejects z=1 outside odd-sector gap (|tr(T)| <= 2)",
+      "rejected": true
+    },
+    {
+      "id": "TMP-20",
+      "description": "T2 rejects positive-background violation at rho=0.4, delta=0.3 (2|rho|+|delta|=1.1>=1)",
+      "rejected": true
+    },
+    {
+      "id": "TMP-21",
+      "description": "T2 rejects rho > certified odd gap radius (Schur bound exceeds mu_exact)",
+      "rejected": true
+    },
+    {
+      "id": "TMP-22",
+      "description": "T2 rejects non-even rho shift (g_L(w+pi/10) != -g_L(w) would fail)",
+      "rejected": true
+    },
+    {
+      "id": "TMP-23",
+      "description": "T3 rejects broken J_Poy unitarity when adding loss gamma=0.05",
+      "rejected": true
+    },
+    {
+      "id": "TMP-24",
+      "description": "T3 rejects claiming a surface mode exists at cut t=0",
+      "rejected": true
+    },
+    {
+      "id": "TMP-25",
+      "description": "T3 rejects wrong sign of g_R Toeplitz matrix (non-Hermitian check)",
+      "rejected": true
+    },
+    {
+      "id": "TMP-26",
+      "description": "T3 rejects reversed CF4 exponential factor order (non-commuting Magnus term)",
+      "rejected": true
+    },
+    {
+      "id": "TMP-27",
+      "description": "T3 rejects zero-modulation B0 substituted at finite rho=0.20 (outside 1e-6)",
+      "rejected": true
+    },
+    {
+      "id": "TMP-28",
+      "description": "T3 rejects reversed cut-retreat sign (t* > 2/3 for rho > 0)",
+      "rejected": true
+    },
+    {
+      "id": "TMP-29",
+      "description": "T4 rejects trivial Chern jump |Ch_R - Ch_L| = 0",
+      "rejected": true
+    },
+    {
+      "id": "TMP-30",
+      "description": "T4 rejects claiming passive sign for anomalous dB/dz < 0 medium",
+      "rejected": true
+    },
+    {
+      "id": "TMP-31",
+      "description": "T4 rejects negative Foster Bloch-impedance slope in passive crystal",
+      "rejected": true
+    },
+    {
+      "id": "TMP-32",
+      "description": "T4 detects odd-sector dip AND continuum-masking collapse in coupled bulk (gamma=delta=0)",
+      "rejected": true
+    },
+    {
+      "id": "TMP-33",
+      "description": "audit_report has zero hardcoded keys and recomputed rel_diff matches flagged boolean",
+      "rejected": true
+    },
+    {
+      "id": "TMP-34",
+      "description": "C++17 independent cross-check agrees with Python T1/T2/T3/T4 within tight tolerances",
+      "rejected": true
+    }
+  ]
+}

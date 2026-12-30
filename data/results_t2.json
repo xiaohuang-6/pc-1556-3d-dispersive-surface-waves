@@ -1,0 +1,42 @@
+{
+  "theorem": "T2_certified_bulk_gap_and_diffraction_bounds",
+  "odd_projected_gap_edges": {
+    "tr_at_z1": "-5/2",
+    "z_minus_odd": "0.8299003268915081456428796",
+    "z_plus_odd": "1.158577679335587635804136",
+    "gap_width": "0.3286773524440794901612561",
+    "min_dist_from_z1": "0.1585776793355876358041357",
+    "relative_gap_width": "0.33058183335676544594",
+    "z_band2_top_odd": "1.9523801381468559692"
+  },
+  "certified_rho_and_diffraction_bounds": {
+    "theta_min_rad": 3.141592653589793,
+    "mu_min_pw_N60": 0.5863421036595139,
+    "mu_min_pw_N100": 0.5863420181786808,
+    "mu_min_pw_N140": 0.5863420028980527,
+    "mu_neg_exact_arb": "-1.157387282951197063949415",
+    "mu_pos_exact_arb": "0.5863419939832213096782905",
+    "mu_exact_min": "0.5863419939832213096782905",
+    "k_tan_min_higher_order": "19/2",
+    "H_hh_inv_norm_bound_rho0": 1.0310551720533498,
+    "positive_background_condition": "2*|rho| + |delta| < 1",
+    "certified_odd_gap_rho_max_at_z1_delta0_gamma0": 0.3619930956363649,
+    "schur_bound_at_rho_max": 0.5863419939832213,
+    "sc_norm_rho0_z1_exact": "17/38",
+    "sc_norm_rho0_z1": 0.4473684210526316,
+    "sc_norm_disk_r0p04_g0p15_rho0": 0.49586538021857424,
+    "sc_norm_disk_r0p04_g0p15_rho0p3_d0p3": 0.594391696008048,
+    "note_on_sc_vs_positivity": "For |z-1|<=0.04, gamma<=0.15, the higher-order evanescence bound ||SC||<1 holds across the entire positive-background region 2|rho|+|delta|<1 (even at 2|rho|+|delta|=0.9, ||SC|| < 0.65 < 1)."
+  },
+  "even_channel_and_parity_symmetry": {
+    "even_phase_qL_rad": "2.0405242847634950819",
+    "phase_separation_plus_minus_rad": "2.2021367376525963131",
+    "phase_dist_to_BZ_boundary_rad": "1.1010683688262981565",
+    "fundamental_open_channel_threshold_z": 0.5,
+    "first_higher_diffraction_threshold_in_H_below_lorentz_pole": "1.8961684415885122968",
+    "first_higher_diffraction_threshold_above_pole_L": "9.5411985149707727933",
+    "half_period_shift_flips_rho": true,
+    "consequence": "All scalar spectral quantities (lambda(t,rho), t*(rho), A(rho), B_rad(rho), v_y(rho), Im k_y(rho)) are strictly even functions of rho.",
+    "note_on_nonperturbative_lorentz_threshold": "Near the Lorentz pole z=2, eps_H diverges, causing the (m,l)=(-1,0) diffraction order to open at z = 1.8961684 < 2 even at rho=0!"
+  }
+}

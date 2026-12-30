@@ -1,0 +1,292 @@
+{
+  "theorem": "T4_spectral_localizer_isobe_and_bloch_impedance",
+  "synthetic_xt_spectral_localizer": {
+    "discretization": {
+      "n_cells_half": 3,
+      "n_sub_per_a0": 2,
+      "N_t": 15,
+      "Nx": 35,
+      "dim_H2D": 525,
+      "c_scale": 2.0
+    },
+    "bulk_gap_coarse_H": 0.46040511777752513,
+    "bulk_gap_coarse_filtered": 0.22433516724059846,
+    "norm_H2D": 0.9965850423110013,
+    "norm_commutator": 5.558375850533079,
+    "kappa_used": 0.08,
+    "localizer_scan_across_interface": [
+      {
+        "x0_cells": -1.5,
+        "localizer_gap_mu": 0.11417892842747765,
+        "chern_marker": 0
+      },
+      {
+        "x0_cells": -0.75,
+        "localizer_gap_mu": 0.05741764486908327,
+        "chern_marker": 0
+      },
+      {
+        "x0_cells": 0.0,
+        "localizer_gap_mu": 0.0007015010123812004,
+        "chern_marker": 0
+      },
+      {
+        "x0_cells": 0.75,
+        "localizer_gap_mu": 0.05569893828969802,
+        "chern_marker": -1
+      },
+      {
+        "x0_cells": 1.5,
+        "localizer_gap_mu": 0.05436499321658339,
+        "chern_marker": -1
+      }
+    ],
+    "ch_left": 0,
+    "ch_right": -1,
+    "kappa_stability_scan": [
+      {
+        "kappa": 0.04,
+        "mu_L": 0.05905308665653772,
+        "ch_L": 0,
+        "mu_R": 0.023942136094447702,
+        "ch_R": -1
+      },
+      {
+        "kappa": 0.08,
+        "mu_L": 0.11417892842747765,
+        "ch_L": 0,
+        "mu_R": 0.05436499321658339,
+        "ch_R": -1
+      },
+      {
+        "kappa": 0.15,
+        "mu_L": 0.1992085129974273,
+        "ch_L": 0,
+        "mu_R": 0.09610837488513124,
+        "ch_R": -1
+      },
+      {
+        "kappa": 0.25,
+        "mu_L": 0.28329073271110344,
+        "ch_L": 0,
+        "mu_R": 0.13420460238895487,
+        "ch_R": -1
+      }
+    ],
+    "cerjan_schulz_baldes_eq2_left": {
+      "x0_cells": -1.5,
+      "rho_ball": 2.0,
+      "g_rho": 0.3343142104716764,
+      "HW_norm": 0.9681299503247324,
+      "commW_norm": 1.183585346672654,
+      "csb_kappa_lower": 0.3343142104716764,
+      "csb_kappa_upper": 0.00834219813668907,
+      "window_open": false
+    },
+    "cerjan_schulz_baldes_eq2_right": {
+      "x0_cells": 1.5,
+      "rho_ball": 2.0,
+      "g_rho": 0.29137616203760364,
+      "HW_norm": 0.9652295176496322,
+      "commW_norm": 1.2933334056340726,
+      "csb_kappa_lower": 0.29137616203760364,
+      "csb_kappa_upper": 0.005165245505370559,
+      "window_open": false
+    },
+    "note_on_csb_window": "The Cerjan-Schulz-Baldes (2506.14174, Eq. 2) sufficient bound is intentionally conservative for finite-volume truncation; our computed localizer gap mu stays strictly open and Ch jumps cleanly between bulk sides even when the conservative Eq. (2) window requires larger rho_ball (larger system size).",
+    "high_res_crossing_flow": [
+      {
+        "t": 0.6,
+        "nearest_eval_to_0": -0.2609881041578702
+      },
+      {
+        "t": 0.62,
+        "nearest_eval_to_0": -0.09253516965081118
+      },
+      {
+        "t": 0.64,
+        "nearest_eval_to_0": -0.09253516965081118
+      },
+      {
+        "t": 0.6599999999999999,
+        "nearest_eval_to_0": -0.09253516965081118
+      },
+      {
+        "t": 0.6799999999999999,
+        "nearest_eval_to_0": 0.07334208064960025
+      },
+      {
+        "t": 0.7,
+        "nearest_eval_to_0": 0.07334208064960025
+      },
+      {
+        "t": 0.72,
+        "nearest_eval_to_0": 0.07334208064960025
+      },
+      {
+        "t": 0.74,
+        "nearest_eval_to_0": 0.22603757774067626
+      }
+    ]
+  },
+  "nonhermitian_incomplete_gap_localizer": {
+    "Np_per_sector": 71,
+    "dx": 0.1308996938995747,
+    "domain_max_x": 9.293878266869804,
+    "x_mode_peak_a0": 0.7853981633974483,
+    "kappa": 0.25,
+    "scan": [
+      {
+        "gamma": 0.0,
+        "delta": 0.0,
+        "mu_odd_at_z1_peak": 0.19675736774673205,
+        "mu_odd_at_z1_bulk": 0.6797652807057567,
+        "mu_coupled_at_z1_peak": 0.19675736774673946,
+        "mu_coupled_at_z1_bulk": 0.03227823168135563,
+        "mu_odd_at_pole_peak": 0.19675736774673205,
+        "mu_coupled_at_pole_peak": 0.19675736774673946,
+        "smin_Au_at_z1": 0.008562060353402299,
+        "smin_M_at_z1": 0.008562060353342397
+      },
+      {
+        "gamma": 0.01,
+        "delta": 0.0,
+        "mu_odd_at_z1_peak": 0.19681054613940854,
+        "mu_odd_at_z1_bulk": 0.6797711902686017,
+        "mu_coupled_at_z1_peak": 0.19681054613938528,
+        "mu_coupled_at_z1_bulk": 0.032278231681350494,
+        "mu_odd_at_pole_peak": 0.19675807595337674,
+        "mu_coupled_at_pole_peak": 0.19675807595337041,
+        "smin_Au_at_z1": 0.009512169100033468,
+        "smin_M_at_z1": 0.009512169099995655
+      },
+      {
+        "gamma": 0.05,
+        "delta": 0.0,
+        "mu_odd_at_z1_peak": 0.19808172829318146,
+        "mu_odd_at_z1_bulk": 0.6799129109662156,
+        "mu_coupled_at_z1_peak": 0.19808172829319817,
+        "mu_coupled_at_z1_bulk": 0.03227823168135375,
+        "mu_odd_at_pole_peak": 0.19677508400396665,
+        "mu_coupled_at_pole_peak": 0.1967750840039402,
+        "smin_Au_at_z1": 0.02241298576134262,
+        "smin_M_at_z1": 0.022412985761338596
+      },
+      {
+        "gamma": 0.0,
+        "delta": 0.05,
+        "mu_odd_at_z1_peak": 0.19688844088854615,
+        "mu_odd_at_z1_bulk": 0.6796934669590231,
+        "mu_coupled_at_z1_peak": 0.19688680721609392,
+        "mu_coupled_at_z1_bulk": 0.03227789836067593,
+        "mu_odd_at_pole_peak": 0.19688844196200875,
+        "mu_coupled_at_pole_peak": 0.19688680828890737,
+        "smin_Au_at_z1": 0.008038416824696658,
+        "smin_M_at_z1": 0.008060957929081396
+      },
+      {
+        "gamma": 0.0,
+        "delta": 0.15,
+        "mu_odd_at_z1_peak": 0.19798724654705066,
+        "mu_odd_at_z1_bulk": 0.679126457025902,
+        "mu_coupled_at_z1_peak": 0.19796612773270816,
+        "mu_coupled_at_z1_bulk": 0.032275232331709584,
+        "mu_odd_at_pole_peak": 0.19798733255160014,
+        "mu_coupled_at_pole_peak": 0.1979662136770662,
+        "smin_Au_at_z1": 0.003861731525559341,
+        "smin_M_at_z1": 0.004069839429448971
+      },
+      {
+        "gamma": 0.0,
+        "delta": 0.3,
+        "mu_odd_at_z1_peak": 0.2023226964511005,
+        "mu_odd_at_z1_bulk": 0.6773100950939095,
+        "mu_coupled_at_z1_peak": 0.20215417473235248,
+        "mu_coupled_at_z1_bulk": 0.03226624673792909,
+        "mu_odd_at_pole_peak": 0.202324018792497,
+        "mu_coupled_at_pole_peak": 0.20215549627272106,
+        "smin_Au_at_z1": 0.010071498626039543,
+        "smin_M_at_z1": 0.009208700225199113
+      },
+      {
+        "gamma": 0.05,
+        "delta": 0.15,
+        "mu_odd_at_z1_peak": 0.19930465492993746,
+        "mu_odd_at_z1_bulk": 0.6792750291476441,
+        "mu_coupled_at_z1_peak": 0.1992825020886863,
+        "mu_coupled_at_z1_bulk": 0.03227537577757216,
+        "mu_odd_at_pole_peak": 0.19800575807477275,
+        "mu_coupled_at_pole_peak": 0.19798450898424358,
+        "smin_Au_at_z1": 0.021084334446968982,
+        "smin_M_at_z1": 0.021213932097130208
+      }
+    ],
+    "interpretation": "In the gapped odd sector, mu_odd dips sharply near the mode peak x0=a0 while staying open in the bulk x0=5.0. In the unprojected coupled two-sector system, the delocalized radiating even wave collapses mu_coupled in the bulk x0=5.0 \u2014 quantitatively proving why symmetry projection (or a radiation-projected localizer) is essential when a complete 3D bulk gap is absent."
+  },
+  "isobe_monotonicity_and_tsukerman_markel_impedance": {
+    "passive_lorentz": {
+      "name": "passive_lorentz",
+      "dB_dz_low": 1.4166666666666667,
+      "dB_dz_high": 6.416666666666667,
+      "dW_dz": -4.188790204786391,
+      "dW_dt": 2.356194490192345,
+      "dz_dt_at_t23": 0.5625,
+      "dZR_dz_at_t0p68": 2.0711173258391913,
+      "d_minus_ZL_dz_at_t0p68": 2.0943951023931957,
+      "d_ZR_minus_ZL_dz_at_t0p68": 4.165512428232387
+    },
+    "anomalous_nonpassive_counterexample": {
+      "name": "anomalous_nonpassive_alpha15",
+      "dB_dz_low": -13.75,
+      "dB_dz_high": -10.75,
+      "dW_dz": 8.246680715673207,
+      "dW_dt": 2.356194490192345,
+      "dz_dt_at_t23": -0.2857142857142857,
+      "dZR_dz_at_t0p68": -4.171051532568516,
+      "d_minus_ZL_dz_at_t0p68": -4.123340357836604,
+      "d_ZR_minus_ZL_dz_at_t0p68": -8.29439189040512
+    },
+    "crossing_orientation_reversed": true,
+    "foster_dZR_dz_samples_at_t0p68": [
+      3.1030703850110237,
+      2.3082025089390443,
+      2.0711173258391913,
+      2.1634238733556255,
+      2.8117217922579254
+    ],
+    "all_foster_positive_on_0p90_1p10": true,
+    "YR_monotone_increasing": true,
+    "ZR_ZL_samples": [
+      [
+        0.86,
+        -0.42941358039792193,
+        0.38600074326971534
+      ],
+      [
+        0.88,
+        -0.3397190494486464,
+        0.30155830938707184
+      ],
+      [
+        0.9,
+        -0.2710545210464046,
+        0.2359675391549226
+      ],
+      [
+        0.92,
+        -0.21361451950910004,
+        0.18044735098942644
+      ],
+      [
+        0.94,
+        -0.16300835067059113,
+        0.13101619653633753
+      ],
+      [
+        0.96,
+        -0.11677945086838307,
+        0.08541112864312417
+      ]
+    ]
+  }
+}

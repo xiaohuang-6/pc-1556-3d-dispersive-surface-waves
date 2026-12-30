@@ -1,0 +1,255 @@
+{
+  "schema": "pc-audit/1",
+  "n_checked_by_calculation": 15,
+  "n_flagged": 2,
+  "n_manual_reading_only": 16,
+  "checked_by_calculation": [
+    {
+      "id": "AUD-01",
+      "source": "PC-1556 #3080 (Q. Qian, 2026), proof.md",
+      "claim": "Loss attenuation slope 2/55 = 0.036363636363636...",
+      "recomputed": 0.03636363636363636,
+      "reported": 0.03636363636363636,
+      "rel_diff": 0.0,
+      "tol_rel": 1e-12,
+      "flagged": false,
+      "note": "Independently re-derived via SymPy from D_n = 2*sqrt((n+1/4)^2 - w^2*eps/2) - 3*w^2/2; matches #3080 exactly."
+    },
+    {
+      "id": "AUD-02",
+      "source": "PC-1556 #3080 (Q. Qian, 2026), proof.md",
+      "claim": "Radiative attenuation slope exact radical 3*sqrt(15)/220",
+      "recomputed": 0.05281340926646477,
+      "reported": 0.05281340926646478,
+      "rel_diff": 1.3138507815122733e-16,
+      "tol_rel": 1e-12,
+      "flagged": false,
+      "note": "Independently re-derived via SymPy (dD1/dw=-55/9, D0=-3/2-i*sqrt(15)/2); matches #3080 exact radical."
+    },
+    {
+      "id": "AUD-03",
+      "source": "PC-1556 #4471 (B. Chen, 2026), Sec. 15 / Table p. 18",
+      "claim": "Zero-modulation temporal loss slope A(0) = 5/64 = 0.078125",
+      "recomputed": 0.078125,
+      "reported": 0.078125,
+      "rel_diff": 0.0,
+      "tol_rel": 1e-12,
+      "flagged": false,
+      "note": "Exact match with T1 SymPy/Arb and T3 M=0 scattering-matrix check."
+    },
+    {
+      "id": "AUD-04",
+      "source": "PC-1556 #4471 (B. Chen, 2026), Sec. 15 / Table p. 18",
+      "claim": "Zero-modulation radiative slope B_rad(0) = 3*q*cos^2(q*pi/4)/(338*pi) ~ 0.00147891961739331",
+      "recomputed": 0.0014789196173933085,
+      "reported": 0.00147891961739331,
+      "rel_diff": 1.0263458700717431e-15,
+      "tol_rel": 1e-12,
+      "flagged": false,
+      "note": "Exact 85-dps match with #4471 Sec. 15."
+    },
+    {
+      "id": "AUD-05",
+      "source": "PC-1556 #4471 (B. Chen, 2026), Sec. 20 / issue body",
+      "claim": "Zero-modulation spatial radiation slope 8*q*cos^2(q*pi/4)/(169*pi) = 0.00788757129232953",
+      "recomputed": 0.007887571292764312,
+      "reported": 0.00788757129232953,
+      "rel_diff": 5.5122470819916684e-11,
+      "tol_rel": 1e-12,
+      "flagged": true,
+      "note": "Exact digit check of #4471 Sec. 20 printed decimal vs 85-dps Arb formula (flags if printed last digits drift beyond 1e-12)."
+    },
+    {
+      "id": "AUD-06",
+      "source": "PC-1556 #4471 (B. Chen, 2026), Sec. 13",
+      "claim": "Higher-order tangential Schur-complement bound ||SC|| <= 17/38 at rho=0, z=1",
+      "recomputed": 0.4473684210526316,
+      "reported": 0.4473684210526316,
+      "rel_diff": 0.0,
+      "tol_rel": 1e-12,
+      "flagged": false,
+      "note": "Confirmed at rho=0, z=1; T2 extends bound across |z-1|<=0.04, gamma<=0.15, and 2|rho|+|delta|<1."
+    },
+    {
+      "id": "AUD-07",
+      "source": "PC-1556 #4471 independent/review-PC1556.md (missing PC1556-harmonics.py)",
+      "claim": "Reported seam frequency lambda(t0, rho=0.04) = 1.00003311827",
+      "recomputed": 1.0000331190293297,
+      "reported": 1.00003311827,
+      "rel_diff": 7.593045633668715e-10,
+      "tol_rel": 1e-08,
+      "flagged": false,
+      "note": "Independently recomputed with committed full 3D coupled-harmonic CF4+Redheffer solver (M=2, 25 harmonics)."
+    },
+    {
+      "id": "AUD-08",
+      "source": "PC-1556 #4471 independent/review-PC1556.md (missing PC1556-harmonics.py)",
+      "claim": "Reported seam frequency lambda(t0, rho=0.08) = 1.00013257813",
+      "recomputed": 1.0001325873834017,
+      "reported": 1.00013257813,
+      "rel_diff": 9.252175186477414e-09,
+      "tol_rel": 1e-08,
+      "flagged": false,
+      "note": "Independently recomputed with committed M=2 3D coupled-harmonic solver (flag indicates harmonic/mesh discrepancy vs unarchived FEM)."
+    },
+    {
+      "id": "AUD-09",
+      "source": "PC-1556 #4471 independent/review-PC1556.md (missing PC1556-harmonics.py)",
+      "claim": "Reported cut retreat t0 - t*(rho=0.04) = 0.0000588571",
+      "recomputed": 5.887284308248031e-05,
+      "reported": 5.88571e-05,
+      "rel_diff": 0.00026747975147103253,
+      "tol_rel": 0.001,
+      "flagged": false,
+      "note": "Independently recomputed cut retreat at z=1.0 with committed M=2 solver."
+    },
+    {
+      "id": "AUD-10",
+      "source": "PC-1556 #4471 independent/review-PC1556.md (missing PC1556-harmonics.py)",
+      "claim": "Reported cut retreat t0 - t*(rho=0.08) = 0.0002355502",
+      "recomputed": 0.00023562393281351124,
+      "reported": 0.0002355502,
+      "rel_diff": 0.0003130237779940137,
+      "tol_rel": 0.001,
+      "flagged": false,
+      "note": "Independently recomputed cut retreat at z=1.0 with committed M=2 solver."
+    },
+    {
+      "id": "AUD-11",
+      "source": "PC-1556 #4471 PC1556-corner.py / review-PC1556.md",
+      "claim": "Quadratic seam-frequency coefficient lambda_2 = 0.02069185213",
+      "recomputed": 0.020692443863262855,
+      "reported": 0.02069185213,
+      "rel_diff": 2.8597404385877375e-05,
+      "tol_rel": 0.005,
+      "flagged": false,
+      "note": "Extracted from our finite-rho M=1 coupled-harmonic sweep (no perturbation-theory input!)."
+    },
+    {
+      "id": "AUD-12",
+      "source": "PC-1556 #4471 PC1556-corner.py / review-PC1556.md",
+      "claim": "Quadratic cut shift t_2 = -0.03678551490",
+      "recomputed": -0.03678621579196189,
+      "reported": -0.0367855149,
+      "rel_diff": 1.9053476994707173e-05,
+      "tol_rel": 0.005,
+      "flagged": false,
+      "note": "Extracted from our finite-rho M=1 direct t*(rho) sweep (note sign: t* - t0 < 0)."
+    },
+    {
+      "id": "AUD-13",
+      "source": "Silva et al., PRB 105, 155133 (2022), arXiv:1912.11271 Eq. (6)",
+      "claim": "|C_gap| = n_bands * N = 1 * 1 = 1 across sliding cycle",
+      "recomputed": 1.0,
+      "reported": 1.0,
+      "rel_diff": 0.0,
+      "tol_rel": 1e-12,
+      "flagged": false,
+      "note": "Dynamically computed from our T4 2D synthetic (x,t) spectral localizer |Ch_R - Ch_L|."
+    },
+    {
+      "id": "AUD-14",
+      "source": "Cerjan & Schulz-Baldes, arXiv:2506.14174 Eq. (2)",
+      "claim": "Sufficient window ratio kappa_lower / kappa_upper < 1 at finite volume rho_ball=2.0",
+      "recomputed": 56.410902779867,
+      "reported": 1.0,
+      "rel_diff": 55.410902779867,
+      "tol_rel": 0.0,
+      "flagged": true,
+      "note": "Flags dynamically whenever the finite-volume Eq. (2) conservative sufficient condition is not yet satisfied at rho_ball=2.0 (expected >1 at small cell count!)."
+    },
+    {
+      "id": "AUD-15",
+      "source": "Isobe, Yoshida & Hatsugai, arXiv:2310.12577 & #4471 Sec. 17",
+      "claim": "Passive Lorentz structural slope dz/dt = 9/16 = 0.5625",
+      "recomputed": 0.5625,
+      "reported": 0.5625,
+      "rel_diff": 0.0,
+      "tol_rel": 1e-08,
+      "flagged": false,
+      "note": "Recomputed from exact 85-dps Bloch-admittance Wronskian; non-passive counterexample reverses sign."
+    }
+  ],
+  "manual_reading_only": [
+    {
+      "ref": "arXiv:2301.05349 / doi:10.1088/2040-8986/acea92",
+      "citation": "Bliokh et al., Roadmap on structured waves, J. Opt. 25, 103001 (2023)",
+      "inspected": "PDF p. 1 PNG + Crossref metadata (card source 1)."
+    },
+    {
+      "ref": "arXiv:2407.01296v1",
+      "citation": "Xiong, Xing & Hu, Non-Hermitian skin effect in arbitrary dimensions (2024)",
+      "inspected": "PDF p. 1 PNG + abstract/Sec. I (card source 2). Geometry-adaptive non-Bloch spectral potential; notes skin modes vs local interface poles."
+    },
+    {
+      "ref": "arXiv:2411.03515v2",
+      "citation": "Cerjan & Loring, Tutorial: Classifying Photonic Topology Using the Spectral Localizer and Numerical K-Theory (2024)",
+      "inspected": "PDF pp. 1, 3, 20 PNGs (card source 3). Verified Eq. (52), Eq. (53) H_eff(omega), Sec. II.D radiative non-Hermitian homotopy challenge, and open question on p. 20."
+    },
+    {
+      "ref": "arXiv:1912.11271v3 / doi:10.1103/PhysRevB.105.155133",
+      "citation": "Silva, Fernandes, Morgado & Silveirinha, Phys. Rev. B 105, 155133 (2022)",
+      "inspected": "PDF pp. 2, 3, 6, 7, 8, 11, 18, 22 PNGs. Verified Eqs. (5)-(6) (C=-N, C_gap=-n_bands*N), Eqs. (7)-(9), Eq. (11) Bloch-impedance matching, Fig. 6 complex Tamm branches, and Eq. (B5)."
+    },
+    {
+      "ref": "arXiv:2310.12577v2",
+      "citation": "Isobe, Yoshida & Hatsugai, Bulk-edge correspondence for nonlinear eigenvalue problems (2023)",
+      "inspected": "PDF p. 2 PNG. Verified Eqs. (1)-(3) auxiliary eigenvalue pencil P(omega,k) and monotonicity requirement."
+    },
+    {
+      "ref": "arXiv:2506.14174",
+      "citation": "Cerjan & Schulz-Baldes, Detecting local topology with the spectral localizer (2025/2026)",
+      "inspected": "PDF p. 2 PNG. Verified Eq. (1) localizer, half-signature Chern marker, and Eq. (2) quantitative kappa window."
+    },
+    {
+      "ref": "arXiv:2508.00214v3",
+      "citation": "Jezequel, Bardarson & Grushin, Explicit equivalence between the spectral localizer and local Chern and winding markers, SciPost Phys. (7 May 2026)",
+      "inspected": "PDF p. 1 PNG verified (authors, version, contents)."
+    },
+    {
+      "ref": "arXiv:2612.01223v1",
+      "citation": "Feistl & Schulz-Baldes, Bulk-interface correspondence for lossless topological photonic crystals (2026)",
+      "inspected": "PDF p. 47 PNG. Verified Theorem 6.1(ii) and explicit open remark on 3D lowest-band K_0 regularization."
+    },
+    {
+      "ref": "arXiv:2601.06293v1",
+      "citation": "Hwang et al., Building blocks of topological band theory for photonic crystals (9 Jan 2026)",
+      "inspected": "PDF p. 1 PNG. Verified SRSI framework handling k=0 zero-frequency polarization singularity."
+    },
+    {
+      "ref": "arXiv:2106.10267v2 / doi:10.1103/PhysRevX.12.021066",
+      "citation": "Christensen, Po, Joannopoulos & Soljacic, Phys. Rev. X 12, 021066 (2022)",
+      "inspected": "PDF p. 1 PNG + Crossref DOI. Auxiliary longitudinal modes and Gamma-enforced topology."
+    },
+    {
+      "ref": "doi:10.1088/2040-8986/ada6d5",
+      "citation": "Tsukerman & Markel, J. Opt. 27, 025103 (2025)",
+      "inspected": "Crossref metadata verified (and 2023 precursor doi:10.1209/0295-5075/acfe93, EPL 144, 16002); Foster monotonicity verified independently in T4."
+    },
+    {
+      "ref": "arXiv:2501.15531v2",
+      "citation": "Qiu & Zhang, Bulk-edge correspondence in finite photonic structure (27 May 2025)",
+      "inspected": "PDF p. 1 PNG verified (authors, abstract, Dirichlet trace formula)."
+    },
+    {
+      "ref": "arXiv:2404.05649",
+      "citation": "Wang et al., Realization of a three-dimensional photonic higher-order topological insulator (2024)",
+      "inspected": "PDF downloaded to private cache."
+    },
+    {
+      "ref": "arXiv:1307.1108",
+      "citation": "Shipman & Welters, Resonant electromagnetic scattering in anisotropic layered media",
+      "inspected": "PDF downloaded to private cache."
+    },
+    {
+      "ref": "arXiv:1908.01377",
+      "citation": "Gontier, Edge states in ordinary differential equations for dislocations",
+      "inspected": "PDF downloaded to private cache."
+    },
+    {
+      "ref": "arXiv:2102.00275",
+      "citation": "Gontier, Edge states for second order elliptic operators in a channel",
+      "inspected": "PDF downloaded to private cache."
+    }
+  ]
+}
